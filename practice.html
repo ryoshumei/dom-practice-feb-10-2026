@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM操作 練習ページ</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; }
+
+        /* Navigation */
+        nav { background: #333; padding: 1rem; }
+        nav ul { list-style: none; display: flex; gap: 1rem; }
+        nav a { color: white; text-decoration: none; }
+
+        /* Header */
+        header { background: #4a90d9; color: white; padding: 2rem; text-align: center; }
+        header h1 { margin-bottom: 0.5rem; }
+
+        /* Main content */
+        main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        section { margin-bottom: 2rem; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+        section h2 { margin-bottom: 1rem; color: #333; }
+
+        /* Buttons */
+        .btn { padding: 0.5rem 1rem; margin: 0.25rem; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background: #4a90d9; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+
+        /* Form */
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.25rem; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;
+        }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; }
+
+        /* List */
+        ul.item-list, ol.item-list { padding-left: 1.5rem; }
+        .item-list li { margin-bottom: 0.5rem; }
+
+        /* Hidden element */
+        .hidden { display: none; }
+
+        /* Card */
+        .card { background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .card-title { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; }
+
+        /* Footer */
+        footer { background: #333; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <ul>
+            <li><a href="#home" class="nav-link">ホーム</a></li>
+            <li><a href="#about" class="nav-link">会社概要</a></li>
+            <li><a href="#services" class="nav-link">サービス</a></li>
+            <li><a href="#contact" class="nav-link">お問い合わせ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="page-header">
+        <h1 id="main-title">DOM操作 練習サイト</h1>
+        <p class="subtitle">Chrome DevToolsでJavaScriptを練習しよう</p>
+    </header>
+
+    <!-- Main Content -->
+    <main id="content">
+        <!-- Section 1: Buttons -->
+        <section id="button-section" data-section="buttons">
+            <h2>ボタンエリア</h2>
+            <button id="submit-btn" class="btn btn-primary">送信</button>
+            <button id="cancel-btn" class="btn btn-secondary">キャンセル</button>
+            <button id="delete-btn" class="btn btn-danger">削除</button>
+            <button class="btn btn-primary" disabled>無効ボタン</button>
+        </section>
+
+        <!-- Section 2: Form -->
+        <section id="form-section" data-section="form">
+            <h2>フォームエリア</h2>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="username">ユーザー名</label>
+                    <input type="text" id="username" name="username" placeholder="山田太郎" data-validate="required">
+                </div>
+                <div class="form-group">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" data-validate="email">
+                </div>
+                <div class="form-group">
+                    <label for="age">年齢</label>
+                    <input type="number" id="age" name="age" min="0" max="120" value="25">
+                </div>
+                <div class="form-group">
+                    <label for="country">国</label>
+                    <select id="country" name="country">
+                        <option value="">選択してください</option>
+                        <option value="jp" selected>日本</option>
+                        <option value="us">アメリカ</option>
+                        <option value="uk">イギリス</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="newsletter" name="newsletter" checked>
+                        ニュースレターを受け取る
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="message">メッセージ</label>
+                    <textarea id="message" name="message" rows="3" placeholder="ご意見をお聞かせください"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 3: Table -->
+        <section id="table-section" data-section="table">
+            <h2>商品一覧テーブル</h2>
+            <table id="product-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>商品名</th>
+                        <th>価格</th>
+                        <th>在庫</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-product-id="1">
+                        <td>1</td>
+                        <td class="product-name">ノートPC</td>
+                        <td class="price">150000</td>
+                        <td class="stock">10</td>
+                    </tr>
+                    <tr data-product-id="2">
+                        <td>2</td>
+                        <td class="product-name">マウス</td>
+                        <td class="price">3000</td>
+                        <td class="stock">50</td>
+                    </tr>
+                    <tr data-product-id="3">
+                        <td>3</td>
+                        <td class="product-name">キーボード</td>
+                        <td class="price">8000</td>
+                        <td class="stock">30</td>
+                    </tr>
+                    <tr data-product-id="4">
+                        <td>4</td>
+                        <td class="product-name">モニター</td>
+                        <td class="price">45000</td>
+                        <td class="stock">15</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section 4: Lists -->
+        <section id="list-section" data-section="lists">
+            <h2>リストエリア</h2>
+            <h3>タスクリスト（順序なし）</h3>
+            <ul id="task-list" class="item-list">
+                <li class="task-item" data-priority="high">プロジェクト計画書の作成</li>
+                <li class="task-item" data-priority="medium">チームミーティング</li>
+                <li class="task-item" data-priority="low">メール返信</li>
+                <li class="task-item completed" data-priority="high">コードレビュー</li>
+            </ul>
+
+            <h3>手順リスト（順序あり）</h3>
+            <ol id="step-list" class="item-list">
+                <li class="step-item">要件定義</li>
+                <li class="step-item">設計</li>
+                <li class="step-item">実装</li>
+                <li class="step-item">テスト</li>
+                <li class="step-item">デプロイ</li>
+            </ol>
+        </section>
+
+        <!-- Section 5: Cards with nested elements -->
+        <section id="card-section" data-section="cards">
+            <h2>カードエリア</h2>
+            <div class="card" id="card-1" data-category="tech">
+                <div class="card-title">フロントエンド開発</div>
+                <p class="card-content">HTML, CSS, JavaScriptを使用したWebアプリケーション開発</p>
+                <div class="card-footer">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="card" id="card-2" data-category="tech">
+                <div class="card-title">バックエンド開発</div>
+                <p class="card-content">サーバーサイドのAPIおよびデータベース設計</p>
+                <div class="card-footer">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Hidden element -->
+        <section id="hidden-section">
+            <h2>表示/非表示エリア</h2>
+            <button id="toggle-btn" class="btn btn-primary">秘密を表示</button>
+            <div id="secret-message" class="hidden">
+                <p>これは隠されたメッセージです！DOM操作で見つけましたね。</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Links and images -->
+        <section id="media-section" data-section="media">
+            <h2>リンク・メディアエリア</h2>
+            <p>
+                <a href="https://developer.mozilla.org" id="mdn-link" target="_blank" rel="noopener">
+                    MDN Web Docs
+                </a>
+                - Web開発の公式ドキュメント
+            </p>
+            <p>
+                <a href="https://javascript.info" id="jsinfo-link" target="_blank" rel="noopener">
+                    JavaScript.info
+                </a>
+                - JavaScript学習サイト
+            </p>
+            <img id="placeholder-img"
+                 src="https://via.placeholder.com/200x100"
+                 alt="プレースホルダー画像"
+                 data-original-size="200x100">
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="page-footer">
+        <p>&copy; 2024 DOM Practice Site. All rights reserved.</p>
+        <p id="footer-contact">Contact: <a href="mailto:info@example.com">info@example.com</a></p>
+    </footer>
+</body>
+</html>
